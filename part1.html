@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuaderno — Efecto Doppler</title>
+<meta name="description" content="Cuaderno interactivo sobre el Efecto Doppler - Física Ondulatoria Interactiva">
+<script>
+MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+  startup: { pageReady: () => MathJax.startup.defaultPageReady() }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+--bg:#0A0010;--sec:#1A0033;--purple:#9B30FF;--orange:#FF6D00;
+--formula-bg:#120022;--text:#e8e0f0;--yellow:rgba(255,220,50,0.5);
+--hl-orange:rgba(255,109,0,0.4);--hl-purple:rgba(155,48,255,0.4);
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.75;}
+/* TOOLBAR */
+#toolbar{position:fixed;top:0;left:0;right:0;height:48px;background:rgba(26,0,51,0.95);backdrop-filter:blur(10px);display:flex;align-items:center;padding:0 16px;z-index:1000;border-bottom:1px solid rgba(155,48,255,0.3);gap:8px;}
+#toolbar button,.tool-btn{background:rgba(155,48,255,0.15);border:1px solid rgba(155,48,255,0.3);color:#e8e0f0;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:'Outfit';font-size:13px;transition:all 0.3s;display:flex;align-items:center;gap:4px;}
+#toolbar button:hover,.tool-btn:hover{background:rgba(155,48,255,0.35);border-color:var(--purple);}
+.tool-btn.active{background:var(--purple);color:#fff;box-shadow:0 0 12px rgba(155,48,255,0.5);}
+.color-dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,0.3);cursor:pointer;transition:transform 0.2s;}
+.color-dot:hover{transform:scale(1.2);}
+.color-dot.sel{border-color:#fff;transform:scale(1.25);box-shadow:0 0 8px rgba(255,255,255,0.4);}
+#toolbar .spacer{flex:1;}
+#progress-bar{position:fixed;top:48px;left:0;right:0;height:3px;background:rgba(155,48,255,0.15);z-index:999;}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--orange));transition:width 0.4s;width:0%;}
+#page-info{color:rgba(232,224,240,0.6);font-size:12px;min-width:80px;text-align:center;}
+/* BOOK CONTAINER */
+#book-container{position:fixed;top:51px;left:0;right:0;bottom:40px;perspective:1200px;overflow:hidden;}
+.page{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--bg);overflow-y:auto;overflow-x:hidden;padding:40px 60px 60px;transform-origin:center center;backface-visibility:hidden;transition:transform 0.6s ease-in-out,opacity 0.6s;opacity:0;pointer-events:none;scrollbar-width:thin;scrollbar-color:var(--purple) var(--sec);}
+.page.active{opacity:1;pointer-events:auto;transform:none;z-index:2;}
+.page.flip-out-fwd{transform:perspective(1200px) rotateY(-90deg);opacity:0;z-index:3;box-shadow:-20px 0 60px rgba(155,48,255,0.3);}
+.page.flip-out-back{transform:perspective(1200px) rotateY(90deg);opacity:0;z-index:3;box-shadow:20px 0 60px rgba(255,109,0,0.3);}
+.page.flip-in-fwd{animation:flipInFwd 0.6s ease-in-out forwards;z-index:2;}
+.page.flip-in-back{animation:flipInBack 0.6s ease-in-out forwards;z-index:2;}
+@keyframes flipInFwd{from{transform:perspective(1200px) rotateY(90deg);opacity:0;}to{transform:none;opacity:1;}}
+@keyframes flipInBack{from{transform:perspective(1200px) rotateY(-90deg);opacity:0;}to{transform:none;opacity:1;}}
+.page::-webkit-scrollbar{width:6px;}
+.page::-webkit-scrollbar-track{background:var(--sec);}
+.page::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px;}
+/* FOOTER */
+#footer{position:fixed;bottom:0;left:0;right:0;height:40px;background:linear-gradient(90deg,#1A0033,#7A3300);display:flex;align-items:center;justify-content:center;z-index:1000;font-size:13px;color:rgba(232,224,240,0.7);}
+/* NAV BUTTONS */
+.nav-btn{position:fixed;bottom:50px;z-index:100;background:linear-gradient(135deg,rgba(155,48,255,0.2),rgba(255,109,0,0.2));border:1px solid rgba(155,48,255,0.3);color:var(--text);width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:all 0.3s;}
+.nav-btn:hover{background:linear-gradient(135deg,rgba(155,48,255,0.5),rgba(255,109,0,0.5));transform:scale(1.1);}
+#btn-prev{left:20px;}
+#btn-next{right:20px;}
+/* COVER */
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 140px);text-align:center;position:relative;overflow:hidden;}
+.cover canvas{position:absolute;top:0;left:0;width:100%;height:100%;}
+.cover-content{position:relative;z-index:2;}
+.cover h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;background:linear-gradient(135deg,#fff,var(--purple),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 30px rgba(155,48,255,0.5)) drop-shadow(0 0 60px rgba(255,109,0,0.3));margin-bottom:16px;letter-spacing:2px;}
+.cover h2{font-size:clamp(1rem,2.5vw,1.5rem);font-weight:300;color:rgba(232,224,240,0.7);letter-spacing:4px;text-transform:uppercase;}
+/* SECTIONS */
+.section-box{background:var(--sec);border-radius:16px;padding:28px 32px;margin-bottom:24px;border:1px solid rgba(155,48,255,0.15);position:relative;overflow:hidden;}
+.section-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--orange));}
+.formula-box{background:var(--formula-bg);border:1px solid var(--purple);border-radius:12px;padding:20px 24px;margin:16px 0;text-align:center;box-shadow:0 0 20px rgba(155,48,255,0.1);}
+.chapter-title{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid;border-image:linear-gradient(90deg,var(--purple),var(--orange)) 1;display:flex;align-items:center;gap:12px;}
+.chapter-title .ch-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--orange));display:flex;align-items:center;justify-content:center;font-size:18px;}
+.note-correction{background:rgba(255,220,50,0.12);border-left:4px solid #FFD700;padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px;color:#FFD700;}
+.highlight-text{background:rgba(255,220,50,0.15);padding:16px 20px;border-radius:12px;border-left:4px solid #FFD700;font-style:italic;margin:16px 0;color:#ffeaa7;}
+.sim-container{background:rgba(10,0,16,0.6);border:1px solid rgba(155,48,255,0.3);border-radius:16px;padding:20px;margin:20px 0;}
+.sim-container canvas{width:100%;border-radius:8px;display:block;background:#05000a;}
+.sim-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px;}
+.sim-controls label{font-size:14px;color:rgba(232,224,240,0.7);}
+.sim-controls input[type=range]{-webkit-appearance:none;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--purple),var(--orange));outline:none;flex:1;min-width:120px;}
+.sim-controls input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 0 8px var(--purple);}
+.sim-controls button{background:linear-gradient(135deg,var(--purple),var(--orange));border:none;color:#fff;padding:8px 18px;border-radius:8px;cursor:pointer;font-family:'Outfit';font-size:13px;font-weight:600;transition:all 0.3s;}
+.sim-controls button:hover{transform:scale(1.05);box-shadow:0 0 15px rgba(155,48,255,0.5);}
+.chart-container{position:relative;margin:20px 0;}
+.chart-container canvas{width:100%;border-radius:8px;display:block;}
+.chart-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.chart-controls button{background:rgba(155,48,255,0.2);border:1px solid rgba(155,48,255,0.3);color:#e8e0f0;padding:6px 14px;border-radius:8px;cursor:pointer;font-family:'Outfit';font-size:12px;transition:all 0.3s;}
+.chart-controls button:hover{background:rgba(155,48,255,0.4);}
+.tooltip-box{position:absolute;pointer-events:none;background:rgba(26,0,51,0.95);border:1px solid var(--purple);border-radius:8px;padding:8px 12px;font-size:12px;display:none;z-index:10;backdrop-filter:blur(6px);}
+/* WAVE HEADER DECORATION */
+.wave-header{position:relative;height:80px;margin-bottom:20px;overflow:hidden;border-radius:12px;}
+.wave-header canvas{width:100%;height:100%;}
+/* INDEX */
+#toc-overlay{position:fixed;top:48px;left:0;bottom:40px;width:320px;background:rgba(26,0,51,0.98);backdrop-filter:blur(12px);z-index:500;transform:translateX(-100%);transition:transform 0.3s;border-right:1px solid rgba(155,48,255,0.3);overflow-y:auto;padding:20px;}
+#toc-overlay.open{transform:none;}
+#toc-overlay h3{font-size:18px;margin-bottom:16px;background:linear-gradient(90deg,var(--purple),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.toc-item{padding:10px 14px;border-radius:8px;cursor:pointer;transition:all 0.2s;font-size:14px;margin-bottom:4px;border-left:3px solid transparent;}
+.toc-item:hover{background:rgba(155,48,255,0.15);border-left-color:var(--purple);}
+.toc-item.sub{padding-left:28px;font-size:13px;color:rgba(232,224,240,0.6);}
+.vars-table{width:100%;border-collapse:collapse;margin:12px 0;}
+.vars-table th,.vars-table td{padding:8px 12px;text-align:left;border-bottom:1px solid rgba(155,48,255,0.15);}
+.vars-table th{color:var(--orange);font-weight:600;font-size:14px;}
+.step-box{background:rgba(155,48,255,0.05);border-left:3px solid var(--orange);padding:12px 16px;margin:8px 0;border-radius:0 8px 8px 0;}
+</style>
+</head>
+<body>
+<!-- TOOLBAR -->
+<div id="toolbar">
+<button onclick="toggleTOC()" title="Índice">☰</button>
+<button class="tool-btn" id="pencil-btn" onclick="togglePencil()" title="Subrayado">✏️ Lápiz</button>
+<div class="color-dot sel" style="background:rgba(255,220,50,0.7);" onclick="setHLColor(0,this)"></div>
+<div class="color-dot" style="background:rgba(255,109,0,0.6);" onclick="setHLColor(1,this)"></div>
+<div class="color-dot" style="background:rgba(155,48,255,0.6);" onclick="setHLColor(2,this)"></div>
+<button onclick="clearHL()" title="Borrar subrayados">🗑️</button>
+<span class="spacer"></span>
+<span id="page-info">1 / 1</span>
+<button onclick="toggleFS()" title="Pantalla completa">⛶</button>
+</div>
+<div id="progress-bar"><div id="progress-fill"></div></div>
+<!-- TOC SIDEBAR -->
+<div id="toc-overlay">
+<h3>📖 Índice de Contenidos</h3>
+<div class="toc-item" onclick="goPage(0)">🎨 Portada</div>
+<div class="toc-item" onclick="goPage(1)">📋 Índice</div>
+<div class="toc-item" onclick="goPage(2)">Cap 1 — ¿Qué es el Efecto Doppler?</div>
+<div class="toc-item sub" onclick="goPage(3)">Convenio de Signos y Fórmula</div>
+<div class="toc-item sub" onclick="goPage(4)">Ejemplos y Simulación</div>
+<div class="toc-item" onclick="goPage(5)">Cap 2 — Análisis Geométrico</div>
+<div class="toc-item sub" onclick="goPage(6)">Frecuencia Percibida</div>
+<div class="toc-item sub" onclick="goPage(7)">Simulación y Gráfica</div>
+<div class="toc-item" onclick="goPage(8)">Cap 3 — Expresión Universal</div>
+<div class="toc-item sub" onclick="goPage(9)">Simulación Ambulancia</div>
+<div class="toc-item" onclick="goPage(10)">Cap 4 — Problemas de Aplicación</div>
+<div class="toc-item sub" onclick="goPage(11)">Problema Resuelto 2</div>
+<div class="toc-item" onclick="goPage(12)">Conclusiones Generales</div>
+</div>

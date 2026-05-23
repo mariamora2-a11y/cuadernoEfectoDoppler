@@ -1,0 +1,263 @@
+<!-- BOOK -->
+<div id="book-container">
+<!-- PAGE 0: COVER -->
+<div class="page active" id="p0">
+<div class="cover"><canvas id="cover-canvas"></canvas>
+<div class="cover-content">
+<h1>CUADERNO — EFECTO DOPPLER</h1>
+<h2>Física Ondulatoria Interactiva</h2>
+</div></div></div>
+
+<!-- PAGE 1: INDEX -->
+<div class="page" id="p1">
+<div class="chapter-title"><span class="ch-icon">📋</span> Índice de Contenidos</div>
+<div class="section-box">
+<p style="margin-bottom:10px;cursor:pointer;color:var(--orange)" onclick="goPage(2)">▸ Capítulo 1 — ¿Qué es el Efecto Doppler?</p>
+<p style="margin-bottom:10px;cursor:pointer;color:var(--orange)" onclick="goPage(5)">▸ Capítulo 2 — Análisis Geométrico</p>
+<p style="margin-bottom:10px;cursor:pointer;color:var(--orange)" onclick="goPage(8)">▸ Capítulo 3 — Expresión Universal</p>
+<p style="margin-bottom:10px;cursor:pointer;color:var(--orange)" onclick="goPage(10)">▸ Capítulo 4 — Problemas de Aplicación</p>
+<p style="cursor:pointer;color:var(--orange)" onclick="goPage(12)">▸ Conclusiones Generales</p>
+</div></div>
+
+<!-- PAGE 2: CAP 1 INTRO -->
+<div class="page" id="p2">
+<div class="wave-header"><canvas class="wh-canvas"></canvas></div>
+<div class="chapter-title"><span class="ch-icon">1</span> ¿Qué es el Efecto Doppler?</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Introducción</h3>
+<p>El <strong>Efecto Doppler</strong> es el aparente cambio de frecuencia de una onda producido por el movimiento relativo de la fuente respecto a su observador.</p>
+<p style="margin-top:12px;">Fue propuesto en 1842 por el físico austriaco <strong>Christian Andreas Doppler</strong> en su tratado <em>"Sobre el color de la luz en estrellas binarias y otros astros"</em>.</p>
+</div>
+<div class="highlight-text">"¿Has notado cómo cambia el tono de la sirena de una ambulancia cuando pasa por tu lado? ¡Eso es el Efecto Doppler en acción!"</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Desarrollo Teórico</h3>
+<p>En este cuaderno estudiaremos el caso especial donde las direcciones de las velocidades \(v_o\) (observador) y \(v_f\) (fuente) coinciden con la recta que los une.</p>
+<p style="margin-top:12px;">Cuando una fuente de sonido se mueve hacia un observador, las ondas sonoras se comprimen, produciendo una frecuencia más alta (tono agudo). Cuando se aleja, las ondas se expanden, generando una frecuencia más baja (tono grave).</p>
+<p style="margin-top:12px;">Este fenómeno tiene aplicaciones cruciales en astronomía (corrimiento al rojo), medicina (ecografía Doppler), radar de velocidad y meteorología.</p>
+</div></div>
+
+<!-- PAGE 3: CONVENIO DE SIGNOS -->
+<div class="page" id="p3">
+<div class="wave-header"><canvas class="wh-canvas"></canvas></div>
+<div class="chapter-title"><span class="ch-icon">±</span> Convenio de Signos</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Sentido Positivo</h3>
+<p>Tomaremos como <strong>sentido positivo</strong> de \(v_o\) y \(v_f\) el que va desde la posición del observador hacia la de la fuente.</p>
+<p style="margin-top:8px;">La velocidad \(c\) de propagación de las ondas se considera siempre <strong>positiva</strong>.</p>
+<table class="vars-table" style="margin-top:16px;">
+<tr><th>Variable</th><th>Descripción</th></tr>
+<tr><td>\(c\)</td><td>Velocidad de propagación del sonido (≈ 343 m/s en aire a 20°C)</td></tr>
+<tr><td>\(v_o\)</td><td>Velocidad del observador</td></tr>
+<tr><td>\(v_f\)</td><td>Velocidad de la fuente</td></tr>
+<tr><td>\(f_f\)</td><td>Frecuencia emitida por la fuente</td></tr>
+<tr><td>\(f_o\)</td><td>Frecuencia percibida por el observador</td></tr>
+</table></div>
+<div class="formula-box">
+<p style="margin-bottom:8px;color:var(--orange);font-weight:600;">Fórmula Básica del Efecto Doppler</p>
+\[ f_o = \left(\frac{c + v_o}{c + v_f}\right) f_f \]
+</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:8px;">Reglas de Signo</h3>
+<ul style="list-style:none;padding:0;">
+<li style="margin:6px 0;">• Observador se acerca a la fuente: \(v_o > 0\)</li>
+<li style="margin:6px 0;">• Observador se aleja de la fuente: \(v_o < 0\)</li>
+<li style="margin:6px 0;">• Fuente se aleja del observador: \(v_f > 0\)</li>
+<li style="margin:6px 0;">• Fuente se acerca al observador: \(v_f < 0\)</li>
+</ul></div></div>
+
+<!-- PAGE 4: EXAMPLES + SIM 1 -->
+<div class="page" id="p4">
+<div class="chapter-title"><span class="ch-icon">📝</span> Ejemplos y Simulación</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Ejemplo 1</h3>
+<p><strong>Enunciado:</strong> Una sirena emite sonido a 600 Hz. Un auto se acerca a 30 m/s. ¿Qué frecuencia percibe? (\(c=343\) m/s)</p>
+<div class="step-box"><strong>Paso 1:</strong> Datos: \(f_f=600\) Hz, \(v_o=30\) m/s (se acerca → positivo), \(v_f=0\)</div>
+<div class="step-box"><strong>Paso 2:</strong> \(f_o=\left(\frac{343+30}{343+0}\right)\cdot 600=\frac{373}{343}\cdot 600\approx 652.5\) Hz</div>
+</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Ejemplo 2</h3>
+<p><strong>Enunciado:</strong> La misma sirena de 600 Hz, pero el auto se aleja a 30 m/s.</p>
+<div class="step-box"><strong>Paso 1:</strong> \(v_o=-30\) m/s (se aleja → negativo), \(v_f=0\)</div>
+<div class="step-box"><strong>Paso 2:</strong> \(f_o=\left(\frac{343-30}{343}\right)\cdot 600=\frac{313}{343}\cdot 600\approx 547.5\) Hz</div>
+</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Simulación: Fuente en Movimiento</h3>
+<div class="sim-container"><canvas id="sim1" height="300"></canvas>
+<div class="sim-controls">
+<button onclick="sim1Toggle()">▶ Play</button>
+<label>Velocidad fuente: <span id="sim1v">50</span> m/s</label>
+<input type="range" min="0" max="500" value="50" oninput="sim1Speed(this.value)">
+</div></div></div></div>
+
+<!-- PAGE 5: CAP 2 GEOMETRIC -->
+<div class="page" id="p5">
+<div class="wave-header"><canvas class="wh-canvas"></canvas></div>
+<div class="chapter-title"><span class="ch-icon">2</span> Análisis Geométrico</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Introducción</h3>
+<p>En la siguiente configuración, un observador se encuentra a la izquierda de una fuente de ondas. El sentido positivo va de izquierda a derecha, por tanto \(v_o\) como \(v_f\) son positivas.</p></div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Desarrollo Teórico</h3>
+<p>En el instante \(t=0\), la fuente está en el punto \(E\), y en el instante \(t>0\), en el punto \(F\). La circunferencia exterior representa la onda emitida en \(t=0\), la cual se propaga radialmente con velocidad \(c\).</p>
+<div class="note-correction">📝 Nota: En el material original aparecía "overlineEA" y "cddott" sin formato. Se corrigió a la notación correcta: \(\overline{EA}\) y \(c \cdot t\).</div>
+<p style="margin-top:12px;">El radio de esta esfera (distancia \(\overline{EA}\) o \(\overline{EB}\)) es \(c \cdot t\). La distancia \(\overline{EF}\) es igual a \(v_f \cdot t\).</p>
+</div>
+<div class="formula-box">
+<p style="color:var(--orange);font-weight:600;margin-bottom:8px;">Distancias clave</p>
+\[ \overline{FA} = c \cdot t + v_f \cdot t = (c + v_f)\,t \]
+\[ \overline{FB} = c \cdot t - v_f \cdot t = (c - v_f)\,t \]
+</div></div>
+
+<!-- PAGE 6: PERCEIVED FREQUENCY -->
+<div class="page" id="p6">
+<div class="chapter-title"><span class="ch-icon">λ</span> Frecuencia Percibida</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Desarrollo</h3>
+<p>En el intervalo de tiempo entre \(t=0\) y \(t>0\), el número de ondas emitidas es \(n = f_f \cdot t\). La longitud de onda detrás de la fuente es:</p>
+<div class="formula-box">
+\[ \lambda' = \frac{\overline{FA}}{n} = \frac{(c+v_f)\,t}{f_f \cdot t} = \frac{c + v_f}{f_f} \]
+</div>
+<p style="margin-top:16px;">Para un observador \(O\) con velocidad de aproximación \(c + v_o\) respecto a las ondas, la frecuencia \(f_o\) es:</p>
+<div class="formula-box">
+\[ f_o = \frac{\text{velocidad}}{\lambda'} = \left(\frac{c + v_o}{c + v_f}\right) f_f \]
+</div>
+<p style="margin-top:12px;">Esta expresión relaciona la frecuencia emitida (\(f_f\)) con la percibida (\(f_o\)).</p>
+</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Ejemplo Geométrico</h3>
+<p><strong>Enunciado:</strong> Fuente emite a 440 Hz y se aleja a 40 m/s. Observador se acerca a 20 m/s. ¿Frecuencia percibida?</p>
+<div class="step-box">\(v_f=40\) m/s (se aleja, +), \(v_o=20\) m/s (se acerca, +)</div>
+<div class="step-box">\(f_o=\frac{343+20}{343+40}\cdot 440=\frac{363}{383}\cdot 440 \approx 417.0\) Hz</div>
+</div></div>
+
+<!-- PAGE 7: SIM 2 + GRAPH -->
+<div class="page" id="p7">
+<div class="chapter-title"><span class="ch-icon">📊</span> Simulación y Gráfica — Cap. 2</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Comparador de Frecuencia</h3>
+<div class="sim-container"><canvas id="sim2" height="250"></canvas>
+<div class="sim-controls">
+<button onclick="sim2Toggle()">▶ Play</button>
+<label>Vel. fuente: <span id="sim2v">80</span> m/s</label>
+<input type="range" min="0" max="340" value="80" oninput="sim2Speed(this.value)">
+</div></div></div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Gráfica: Acercamiento vs Alejamiento</h3>
+<div class="chart-container"><canvas id="chart1" height="320"></canvas>
+<div class="tooltip-box" id="tip1"></div>
+<div class="chart-controls">
+<button onclick="resetChart1()">🔄 Reset vista</button>
+<button onclick="exportChart('chart1')">📥 Exportar PNG</button>
+</div></div></div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:8px;">Conclusiones — Capítulo 2</h3>
+<p>El análisis geométrico demuestra cómo la longitud de onda se modifica por el movimiento relativo fuente-observador, confirmando la ecuación general del Efecto Doppler.</p>
+</div></div>
+
+<!-- PAGE 8: CAP 3 UNIVERSAL -->
+<div class="page" id="p8">
+<div class="wave-header"><canvas class="wh-canvas"></canvas></div>
+<div class="chapter-title"><span class="ch-icon">3</span> Expresión Universal</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Fórmula General</h3>
+<p>La fórmula general que engloba todos los casos del Efecto Doppler es:</p>
+<div class="formula-box" style="font-size:1.2em;">
+\[ \frac{f_o}{c \pm v_o} = \frac{f_f}{c \pm v_f} \]
+</div>
+<p style="margin-top:12px;">Equivalentemente:</p>
+<div class="formula-box">
+\[ f_o = \left(\frac{c + v_o}{c + v_f}\right) f_f \]
+</div>
+</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:8px;">Reglas de Aplicación</h3>
+<p>Para aplicar correctamente los signos, recuerda:</p>
+<ul style="list-style:none;padding:0;margin-top:8px;">
+<li style="margin:8px 0;">• <strong>Observador se acerca:</strong> \(v_o > 0\) → frecuencia percibida <strong>aumenta</strong></li>
+<li style="margin:8px 0;">• <strong>Observador se aleja:</strong> \(v_o < 0\) → frecuencia percibida <strong>disminuye</strong></li>
+<li style="margin:8px 0;">• <strong>Fuente se aleja:</strong> \(v_f > 0\) → frecuencia percibida <strong>disminuye</strong></li>
+<li style="margin:8px 0;">• <strong>Fuente se acerca:</strong> \(v_f < 0\) → frecuencia percibida <strong>aumenta</strong></li>
+</ul></div>
+<div class="highlight-text">"Consejo: Siempre dibuja un esquema situando al observador y la fuente para no confundir los sentidos de movimiento."</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Casos Especiales</h3>
+<table class="vars-table">
+<tr><th>Caso</th><th>Condición</th><th>Fórmula</th></tr>
+<tr><td>Fuente en reposo</td><td>\(v_f=0\)</td><td>\(f_o=\frac{c+v_o}{c}\,f_f\)</td></tr>
+<tr><td>Observador en reposo</td><td>\(v_o=0\)</td><td>\(f_o=\frac{c}{c+v_f}\,f_f\)</td></tr>
+<tr><td>Ambos en reposo</td><td>\(v_o=v_f=0\)</td><td>\(f_o=f_f\)</td></tr>
+<tr><td>Barrera del sonido</td><td>\(v_f=-c\)</td><td>\(f_o \to \infty\)</td></tr>
+</table></div></div>
+
+<!-- PAGE 9: AMBULANCE SIM -->
+<div class="page" id="p9">
+<div class="chapter-title"><span class="ch-icon">🚑</span> Simulación Ambulancia</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Simulación: Ambulancia en Movimiento</h3>
+<div class="sim-container"><canvas id="sim3" height="280"></canvas>
+<div class="sim-controls">
+<button onclick="sim3Toggle()">▶ Play</button>
+<label>Vel. ambulancia: <span id="sim3v">30</span> m/s</label>
+<input type="range" min="5" max="200" value="30" oninput="sim3Speed(this.value)">
+</div></div></div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Gráfica: Frecuencia vs Velocidad de la Fuente</h3>
+<div class="chart-container"><canvas id="chart2" height="320"></canvas>
+<div class="tooltip-box" id="tip2"></div>
+<div class="chart-controls">
+<label>f₀: <span id="ch2f">500</span> Hz</label>
+<input type="range" min="100" max="1000" value="500" oninput="updateChart2f(this.value)">
+<button onclick="resetChart2()">🔄 Reset</button>
+<button onclick="exportChart('chart2')">📥 PNG</button>
+</div></div></div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:8px;">Conclusiones — Capítulo 3</h3>
+<p>La expresión universal del Efecto Doppler con el convenio de signos adecuado permite resolver cualquier configuración de movimiento fuente-observador de forma sistemática.</p></div></div>
+
+<!-- PAGE 10: CAP 4 PROBLEM 1 -->
+<div class="page" id="p10">
+<div class="wave-header"><canvas class="wh-canvas"></canvas></div>
+<div class="chapter-title"><span class="ch-icon">4</span> Problemas de Aplicación</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Problema 1 — Ambulancia</h3>
+<p><strong>Enunciado:</strong> De pie en un crucero, usted escucha una frecuencia de 560 Hz de la sirena de una ambulancia que se aproxima. Después de que pasa, la frecuencia observada es de 480 Hz. Determine la rapidez de la ambulancia.</p>
+</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Solución Paso a Paso</h3>
+<p>Como el observador está en reposo, \(v_o = 0\). Aplicamos la fórmula para ambos casos:</p>
+<div class="step-box"><strong>a) Acercándose:</strong> \(560 = \left(\frac{c}{c - v_f}\right) f_f\)</div>
+<div class="step-box"><strong>b) Alejándose:</strong> \(480 = \left(\frac{c}{c + v_f}\right) f_f\)</div>
+<p style="margin-top:12px;">Dividiendo ambas expresiones:</p>
+<div class="formula-box">
+\[ \frac{560}{480} = \frac{c + v_f}{c - v_f} \implies \frac{7}{6} = \frac{c + v_f}{c - v_f} \]
+</div>
+<p style="margin-top:12px;">Despejando:</p>
+<div class="step-box">\(7(c - v_f) = 6(c + v_f)\)</div>
+<div class="step-box">\(7c - 7v_f = 6c + 6v_f\)</div>
+<div class="step-box">\(c = 13\,v_f\)</div>
+<div class="formula-box">
+\[ v_f = \frac{c}{13} = \frac{343}{13} \approx 26.38 \text{ m/s} \approx 95 \text{ km/h} \]
+</div>
+<div class="note-correction">📝 Nota: En este problema, \(v_f\) representa la rapidez (magnitud) de la ambulancia. Los signos se aplican explícitamente según el caso (acercándose o alejándose).</div>
+</div></div>
+
+<!-- PAGE 11: PROBLEM 2 -->
+<div class="page" id="p11">
+<div class="chapter-title"><span class="ch-icon">📝</span> Problema Resuelto 2</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Problema 2 — Tren</h3>
+<p><strong>Enunciado:</strong> Un tren emite un silbato a 500 Hz mientras se mueve a 30 m/s. Un observador estático escucha el sonido. Calcule la frecuencia percibida cuando: a) el tren se acerca, b) el tren se aleja. (\(c=343\) m/s)</p></div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Solución</h3>
+<div class="step-box"><strong>a) Tren se acerca:</strong> \(v_f = -30\) m/s (acercándose, negativo)
+\[f_o = \frac{c}{c + v_f}\,f_f = \frac{343}{343 - 30}\cdot 500 = \frac{343}{313}\cdot 500 \approx 547.9 \text{ Hz}\]</div>
+<div class="step-box"><strong>b) Tren se aleja:</strong> \(v_f = +30\) m/s
+\[f_o = \frac{343}{343 + 30}\cdot 500 = \frac{343}{373}\cdot 500 \approx 459.8 \text{ Hz}\]</div>
+</div>
+<div class="section-box"><h3 style="color:var(--orange);margin-bottom:12px;">Gráfica: Espectro de Frecuencia</h3>
+<div class="chart-container"><canvas id="chart3" height="300"></canvas>
+<div class="tooltip-box" id="tip3"></div>
+<div class="chart-controls">
+<label>Vel: <span id="ch3v">30</span> m/s</label>
+<input type="range" min="0" max="340" value="30" oninput="updateChart3(this.value)">
+<button onclick="exportChart('chart3')">📥 PNG</button>
+</div></div></div></div>
+
+<!-- PAGE 12: CONCLUSIONS -->
+<div class="page" id="p12">
+<div class="wave-header"><canvas class="wh-canvas"></canvas></div>
+<div class="chapter-title"><span class="ch-icon">✨</span> Conclusiones Generales</div>
+<div class="section-box">
+<p>A lo largo de este cuaderno hemos explorado el <strong>Efecto Doppler</strong> desde sus fundamentos conceptuales hasta su expresión matemática universal.</p>
+<ul style="margin-top:12px;">
+<li style="margin:8px 0;">La frecuencia percibida depende de la velocidad relativa entre fuente y observador</li>
+<li style="margin:8px 0;">El análisis geométrico nos permite derivar la fórmula desde primeros principios</li>
+<li style="margin:8px 0;">La expresión universal \(f_o = \frac{c+v_o}{c+v_f}\,f_f\) con el convenio de signos adecuado resuelve todos los casos</li>
+<li style="margin:8px 0;">Cuando la fuente supera la velocidad del sonido, se forma el cono de Mach</li>
+<li style="margin:8px 0;">Las aplicaciones van desde la astronomía hasta la medicina moderna</li>
+</ul></div>
+<div class="section-box" style="text-align:center;padding:40px;">
+<p style="font-size:1.3em;color:var(--orange);font-weight:700;">¡Gracias por explorar el Efecto Doppler!</p>
+<p style="margin-top:12px;color:rgba(232,224,240,0.6);">Cuaderno elaborado con fines educativos</p>
+</div></div>
+</div>
+<!-- NAV -->
+<button class="nav-btn" id="btn-prev" onclick="prevPage()">◀</button>
+<button class="nav-btn" id="btn-next" onclick="nextPage()">▶</button>
+<div id="footer">© María Fernanda Mora | Salomé Muñoz</div>
